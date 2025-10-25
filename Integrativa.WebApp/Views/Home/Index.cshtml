@@ -1,0 +1,271 @@
+﻿@{
+    ViewData["Title"] = "Painel Omnicanal - Finesie Boutique";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+    body {
+        background: #ffe6f0; /* Rosa claro */
+        font-family: "Inter", sans-serif;
+        height: 100vh;
+        display: flex;
+    }
+
+    .sidebar {
+        width: 270px;
+        background: #fff0f6;
+        border-right: 1px solid #e0e0e0;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .sidebar .brand {
+            font-weight: 700;
+            font-size: 18px;
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            color: #ff3399;
+        }
+
+        .sidebar input {
+            margin: 10px;
+            border: none;
+            background: #ffe6f0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+    .contact-list {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .contact {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px;
+        border-left: 4px solid transparent;
+        cursor: pointer;
+    }
+
+        .contact.active {
+            border-left: 4px solid #ff3399;
+            background: #ffe6f0;
+        }
+
+        .contact:hover {
+            background: #fff0f6;
+        }
+
+        .contact .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ff3399;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
+
+    .main-chat {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: #fff0f6;
+    }
+
+    .chat-header {
+        background: #fff;
+        padding: 10px 16px;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .chat-header h6 {
+            margin: 0;
+            font-weight: 600;
+            color: #ff3399;
+        }
+
+    .messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .message {
+        display: flex;
+        flex-direction: column;
+        max-width: 70%;
+    }
+
+        .message.received .bubble {
+            background: #fff;
+            border-radius: 12px 12px 12px 0;
+            align-self: flex-start;
+        }
+
+        .message.sent .bubble {
+            background: #ff66b3;
+            color: white;
+            border-radius: 12px 12px 0 12px;
+            align-self: flex-end;
+        }
+
+    .bubble {
+        padding: 10px 14px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .chat-input {
+        background: #fff;
+        border-top: 1px solid #ddd;
+        display: flex;
+        padding: 10px;
+    }
+
+        .chat-input input {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            outline: none;
+            border-radius: 8px;
+        }
+
+        .chat-input button {
+            border: none;
+            background: #ff3399;
+            color: white;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+        }
+
+    .right-panel {
+        width: 320px;
+        background: #fff0f6;
+        border-left: 1px solid #e0e0e0;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .right-panel .profile {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+            .right-panel .profile .avatar-big {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                background: #ff3399;
+                color: white;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 22px;
+                margin: 0 auto 10px;
+            }
+
+    .history {
+        padding: 15px;
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .history-item {
+        border-bottom: 1px solid #eee;
+        padding: 8px 0;
+        font-size: 13px;
+    }
+</style>
+
+<!-- Estrutura principal -->
+<div class="sidebar">
+    <div class="brand">Finesie Boutique</div>
+    <input type="text" placeholder="Buscar conversas..." />
+    <div class="contact-list">
+        <div class="contact active"><div class="avatar">MC</div>Maria Clara Silva</div>
+        <div class="contact"><div class="avatar">JP</div>João Pereira</div>
+        <div class="contact"><div class="avatar">AC</div>Ana Costa</div>
+        <div class="contact"><div class="avatar">PL</div>Pedro Lima</div>
+        <div class="contact"><div class="avatar">CM</div>Carla Mendes</div>
+    </div>
+</div>
+
+<div class="main-chat">
+    <div class="chat-header">
+        <h6>Maria Clara Silva</h6>
+        <span class="text-muted small">💬 WhatsApp</span>
+    </div>
+
+    <div id="messages" class="messages">
+        <!-- Começa vazio -->
+    </div>
+
+    <div class="chat-input">
+        <input id="messageInput" type="text" placeholder="Digite sua mensagem..." />
+        <button id="sendBtn"><i class="bi bi-send"></i></button>
+    </div>
+</div>
+
+<div class="right-panel">
+    <div class="profile">
+        <div class="avatar-big">MC</div>
+        <h6>Maria Clara Silva</h6>
+        <small class="text-muted">maria.clara@email.com</small><br>
+        <small class="text-muted">(19) 99999-8888</small><br>
+        <small class="text-muted">Lages, SC</small>
+    </div>
+    <div class="history">
+        <div class="history-item"><strong>18/10/2025</strong> - Chat Omnicanal<br><small>Conversa sobre produto X.</small></div>
+        <div class="history-item"><strong>15/10/2025</strong> - WhatsApp + E-mail<br><small>Dúvidas sobre entrega.</small></div>
+        <div class="history-item"><strong>12/10/2025</strong> - Chat Web<br><small>Solicitou orçamento inicial.</small></div>
+    </div>
+</div>
+
+<script>
+    const sendBtn = document.getElementById("sendBtn");
+    const input = document.getElementById("messageInput");
+    const messages = document.getElementById("messages");
+
+    sendBtn.addEventListener("click", enviarMensagem);
+    input.addEventListener("keypress", e => { if (e.key === "Enter") enviarMensagem(); });
+
+    async function enviarMensagem() {
+        const texto = input.value.trim();
+        if (!texto) return;
+
+        adicionarMensagem("sent", texto);
+        input.value = "";
+
+        const response = await fetch("/Home/EnviarMensagem", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ texto })
+        });
+
+        const data = await response.json();
+        adicionarMensagem("received", data.resposta);
+    }
+
+    function adicionarMensagem(tipo, texto) {
+        const msg = document.createElement("div");
+        msg.className = `message ${tipo}`;
+        msg.innerHTML = `<div class="bubble">${texto}</div>`;
+        messages.appendChild(msg);
+        messages.scrollTop = messages.scrollHeight;
+    }
+</script>
